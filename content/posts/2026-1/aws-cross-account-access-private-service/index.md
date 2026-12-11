@@ -204,3 +204,15 @@ It works!
 使用私有域名时，由于在 B 帐户的 `test-alb` 上配置了证书，所以不需要加上 `-k` 参数。并且不必在生成的三个域名中选择了，绑定了
 Private DNS name 就简单了还不用选择。那么前面 Endpoint Service 的 DNS name `vpce-svc-05d2ad3fd95b42532.us-east-1.vpce.amazonaws.com`
 有什么用呢？它不能用来访问，基本就是一个标识。
+
+### 后记
+
+最后几点需多加注意的地方：
+
+1. 创建 Load Balancer 或 Target group 时需留意选择的 VPC, 以及子网, Security group, Health check 等配置。
+2. 最好为 Endpoint Service 绑定一个 Private DNS name, 并完成域名验证，这样 A 帐户创建 VPC Endpoint 后就可以直接使用该域名访问 B 帐户的私有服务。
+3. 同时如果在 B 帐户的 ALB 绑定以上 Private DNS name 的证书, 那么从 A 帐户访问时就是可信任的证书，在 B 帐户端也方便用该域名进行测试。
+4. 绑定的 Private DNS name 不需要是一个实际的域名记录，绑定给 ALB 需要相应证书， 分配给 Endpoint Service 需要在 DNS 中创建一条 TXT 记录完成验证。
+5. 在 B 帐户中创建 Endpoint Service 时，选上 `Require acceptance` 的话，在 A 帐户创建 VPC Endpoint 后，B 帐户需要手动接受，想要自动接受的话就不要选上它。
+6. B 帐户的 Endpoint Service 的 Allowed principals 中必须加上 A 帐户的 ARN, 否则 A 帐户创建 VPC Endpoint 时无法验证通过。
+7. B 帐户中 Endpoint Service 的 Service name 需要提供给 A 帐户，而它的 DNS name 不能用来访问， 似乎只是一个标识。
