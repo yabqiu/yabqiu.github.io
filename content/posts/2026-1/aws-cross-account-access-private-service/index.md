@@ -1,5 +1,5 @@
 ---
-title: "跨 AWS Account 访问私有服务"
+title: "跨 AWS Account 访问私有服务(PrivateLink)"
 url: /aws-cross-account-access-private-service/
 date: 2026-12-10T23:00:20-06:00
 featured: false
