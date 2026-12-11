@@ -135,6 +135,7 @@ It works!
 - Name - optional: `test-endpoint-service`, 名称居然是可选的，创建后也可以修改，但 Endpoint Service Name 是唯一的，创建后不能修改。
 - Load balancer type: Network
 - Load balancer: 选择前面创建的 NLB `test-nlb`
+- Supported Regions: 如果想要接收除来自当前 Region 的请求，可以选择其他的 Region
 - Additional settings: 可以不选 `Require acceptance`，这样 A 帐户创建 VPC Endpoint 时就不需要 B 帐户手动接受了。选上的话，A 帐户创建 VPC Endpoint 后，B 帐户需要在 VPC Endpoint Service 中手动接受。
 - Allowed principals: 知道 A 帐户的 Account ID 的话就加上 `arn:aws:iam::<A Account-ID>:root`
 
@@ -158,6 +159,8 @@ VPC/PrivateLink and Lattice/Endpoints 中， 创建 endpoint
 - Name tag - optional: `test-vpce-to-b`, 名称可选
 - Type: Endpoint services that use NLBs and GWLBs
 - Service name: 填入前面在 B 帐户中创建的 Endpoint Service 的 Service name，如 `com.amazonaws.vpce.us-east-1.vpce-svc-05d2ad3fd95b42532`, 再 Verify service, 因为在 B 帐户中已经在 Allowed principals 中加上了 A 帐户的 ARN，所以可以验证通过
+- 如果 Service name 来自于 B 帐户中与当前 Region 不同的 Region, 那么可勾选上 `Enable Cross Region endpoint` 后选择相应的 Region, 
+  这样就会在相应 Region 中寻入你输入的 Service name.
 - 这里也有 Enable private DNS name, 是否能选择它的前提是 B 帐户中的 Endpoint Service 启用了 Private DNS name, 并且通过了验证。
 - 选择 VPC 和子网, 以及 Security group, 允许 443 端口的访问
 
@@ -174,6 +177,10 @@ VPC/PrivateLink and Lattice/Endpoints 中， 创建 endpoint
 点击 A 帐号的 VPC Endpoint `test-vpce-to-b`, 可以看到多个 DNS names,
 
 {{< bundle-image vpc-endpoint-dns-names.png 1000 >}}
+
+从看图可看到多个 DNS names, 第一个是一个不带 Zone 的 DNS name, 最后一个关联的 Private DNS name, 中间的 DNS names 
+是为所选择的每一个 Zone 创建的相应的 DNS name. 在不用确定 Zone 的情况下，我们可用第一个 DNS name 来发送请求，不过它是随机名称，
+最好还是使用定制的 Private DNS name 来访问。
 
 在 A 帐户的一个 EC2 实例中，我们可以尝试一个 DNS name, 在一个 Windows EC2 实例中
 
@@ -216,3 +223,6 @@ Private DNS name 就简单了还不用选择。那么前面 Endpoint Service 的
 5. 在 B 帐户中创建 Endpoint Service 时，选上 `Require acceptance` 的话，在 A 帐户创建 VPC Endpoint 后，B 帐户需要手动接受，想要自动接受的话就不要选上它。
 6. B 帐户的 Endpoint Service 的 Allowed principals 中必须加上 A 帐户的 ARN, 否则 A 帐户创建 VPC Endpoint 时无法验证通过。
 7. B 帐户中 Endpoint Service 的 Service name 需要提供给 A 帐户，而它的 DNS name 不能用来访问， 似乎只是一个标识。
+8. 关于 Failover 或 DR 切换，可以在建立两个 Endpoint Service 时分别指定不同的 Private DNS name, 如 dns1 和 dns2, 然后在 A
+   帐户中创建两个相应的 VPC Endpoint, A 不直接发送请求到 dns1 或 dns2。这时候再创建一个新的 DNS name, 如 dns3 让它指向 dns1 或 dns2,
+   这样 A 帐户的 EC2 访问 dns3 就可以实现 Failover 或 DR 切换。
