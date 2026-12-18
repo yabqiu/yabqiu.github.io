@@ -303,7 +303,7 @@ aws lambda-microvms create-microvm-auth-token \
   --allowed-ports '[{"allPorts":{}}]'
 {
     "authToken": {
-        "X-aws-proxy-auth": "eyJraWQiOiJiY2I4NmU2Yi0zNDIxLTQ0NGQtYTM4Ni0xODkzODMwODVmMzIiLCJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..djxrh50Ckug6FTli.5jESnigRahbfRDN1Kcq3EOL0C3cIyG11eVd94DUxpIUfK_cVkMJC3pYAMBhRnCwP19bN3QkpdqACfqdreQbOEIv4DBxsFlHhUGk6kq9OD7uRw9pRgJ-uz5x_m-Cc0p276EJPhCMpRd-gQZPaBKxGXO0DlhSnF_owij-mP_E8uUQ2wM398ZIok2Oiu6-frgRwuBIA7TC9zwblqdpRTmHjPIGzZjd9jmLtpNO-ZC6BC8lCE2fyPyt93gVX1NqHBCOuIWzHZsWNlw2ifQZNRcg3-Cij9NeM7JTIieWUhgWoGojkxbmLiYQ24hJC7nSagbRAkH4Q3von0-IuzPCdQDYVd1wTBJ_EBjQhikL982oHdiLeprNJwIRJ34ZWvHOMLyksReIwxdGfkXQiF5GJsBOGBjqF35kcYDAeTanhpu8gaOAJpRV3hAZntx3bQnx7gp2KPeOTLcRLgNU_lrluTdjur-iKjxLLMGzobMHSUunjqDBuqkqcbF7hxxf0e-7bMjizsGbZLhZgnj0kDOePHNM2gRaC_QRrpuCo8gQDYNnk3u0pZjsg3ffim_f2loeakqBBPIodgt3eFV2imEFgnUoR8kqhUafq9y1VcSLWNNAvIKboRmOkVZtqTvzFEQzdAfvV6sAoSShOM4SQDFr1NHSMSEvHRtossXqFjg80.o0X6Czy3ClKwEiaTmxfmKg"
+        "X-aws-proxy-auth": "eyJraWQiOiJiY2I4NmU2Yi0zNDIxLTQ0NGQtYTM4Ni0xODkzODMwODVmMzIiLCJhbGciOiJkaXIiLCJ......"
     }
 }
 ```
@@ -419,7 +419,7 @@ aws lambda-microvms create-microvm-shell-auth-token \
   --expiration-in-minutes 30
 {
     "authToken": {
-        "X-aws-proxy-auth": "eyJraWQiOiJiYzE4MDU2Ni0wNjhlLTRjZDItYjRkZC0xM2NkZDlhYzllYTMiLCJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..dKQiWZAvgV6ZIN0z.Arzhw5Nw0jIPU971Y_-lcodcZyZnOphOtMEHsmTbOZWb5DJ-Eos7zQb9xFNUGePCaldCbt95v1qVzBwECp82ra5hCTgOE9PZ2Wxrdt_t4pl_i44kpTx9thA-LBIEu-9e94Mh7VJVA9naWjfAuMJglSvbgj-Q616KjIRU4NMyAJTuGLiI5524Xus6IGA-5HV4tF3W23EH2B5RGLnMIb7_qfjvgFFprtk4anbzAWfCeM_meRJGqb9rJmJA47WmzQDTtspmsAJbW2lclsniEKEM6LZvtomS0t5XNRwnygbSbx-arS4OqBj2Z9t1hKFdJhB009EkrOtgPoFDrAv9IfnvST6Ijym2M-3Zxg_l8CbnlxyQcmbQHSY88VLlRRIFvX0aOhLjpRXOf1zVSc4SSd6n1gO5h7LWQctMHnJqxdz_bujqF1r7OI9bCgVzxJh8v0BtIbBWO1KcyEN1ojHAlp58mK1rPONunxjRbgGz5CSh10dm7zktgAjhp0615eLJCOL6AUTs68EI7feezcZsYlxvndNFDEQSoIG2IxS7sb6K-6fY1jaFwoX82iQYnHxc5Jh8yFi-47n_jYVyx3gvXlpVzranTvd2d3oNzSVquXp63_k-J3CLnEjCgjkAHLrZXHf3Uh8D6A483QjV18Wm8V5QwblLqbK_NZ6E3XDnfw.dNY4dXz-H0NwGRGKWbmPDw"
+        "X-aws-proxy-auth": "eyJraWQiOiJiYzE4MDU2Ni0wNjhlLTRjZDItYjRkZC0xM2NkZDlhYzllYTMiLCJhbGciOiJkaXIiLCJlb......"
     }
 }
 ```
